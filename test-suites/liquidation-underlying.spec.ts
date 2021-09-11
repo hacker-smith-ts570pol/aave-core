@@ -11,7 +11,7 @@ import { makeSuite } from './helpers/make-suite';
 makeSuite('Pool Liquidation: Liquidator receiving the underlying asset', (testEnv) => {
   const { INVALID_HF } = ProtocolErrors;
 
-  it('It\'s not possible to liquidate on a non-active collateral or a non active principal', async () => {
+  it("It's not possible to liquidate on a non-active collateral or a non active principal", async () => {
     const {
       configurator,
       weth,
@@ -377,7 +377,7 @@ makeSuite('Pool Liquidation: Liquidator receiving the underlying asset', (testEn
       .connect(liquidator.signer)
       .mint(await convertToCurrencyDecimals(usdc.address, '1000'));
 
-    //approve protocol to access depositor wallet
+    //approve protocol to access liquidator wallet
     await usdc.connect(liquidator.signer).approve(pool.address, MAX_UINT_AMOUNT);
 
     const userReserveDataBefore = await helpersContract.getUserReserveData(
