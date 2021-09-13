@@ -377,7 +377,7 @@ makeSuite('Pool Liquidation: Liquidator receiving the underlying asset', (testEn
       .connect(liquidator.signer)
       .mint(await convertToCurrencyDecimals(usdc.address, '1000'));
 
-    //approve protocol to access depositor wallet
+    //approve protocol to access liquidator wallet
     await usdc.connect(liquidator.signer).approve(pool.address, MAX_UINT_AMOUNT);
 
     const userReserveDataBefore = await helpersContract.getUserReserveData(
